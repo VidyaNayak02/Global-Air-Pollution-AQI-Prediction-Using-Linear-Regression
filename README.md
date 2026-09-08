@@ -104,7 +104,7 @@ Global-Air-Pollution-AQI-Prediction/
 - Exploratory Data Analysis & skewness diagnostics
 - Outlier detection: IQR, 3-Sigma, Winsorization
 - One-Hot Encoding for categorical features
-- Feature selection: Pearson correlation, Mutual Information Score
+- Feature selection:  Mutual Information Score
 - Univariate & Multivariate Linear Regression
 - Regularization: Lasso (L1), Ridge (L2), Elastic Net (L1+L2)
 - Robust Scaling
