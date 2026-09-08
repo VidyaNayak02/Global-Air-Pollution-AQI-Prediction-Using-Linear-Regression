@@ -97,7 +97,7 @@ Global-Air-Pollution-AQI-Prediction/
 
 **Cross-Validation**
 - 5-fold CV on the regularized models confirmed the single-split results weren't a fluke: R² remained consistently around 0.974 across folds, with very low variance (std ≈ 0.0016) — indicating a stable, reliable model.
-- GridSearchCV was used to tune `alpha` (and `l1_ratio` for Elastic Net); after tuning, all three models converged to nearly identical test performance (R² ≈ 0.9758), suggesting the choice of regularizer matters less than the strength of regularization for this dataset.
+
 
 ## Techniques Used
 
@@ -109,7 +109,7 @@ Global-Air-Pollution-AQI-Prediction/
 - Regularization: Lasso (L1), Ridge (L2), Elastic Net (L1+L2)
 - Robust Scaling
 - K-Fold Cross-Validation
-- GridSearchCV for hyperparameter tuning
+
 
 ## Tech Stack
 
