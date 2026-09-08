@@ -43,7 +43,7 @@ Global-Air-Pollution-AQI-Prediction/
 
 | Notebook | Covers |
 |---|---|
-| `One_Hot_Encoding_.ipynb` | Encoding the AQI Category column for use in numeric analysis |
+| `One_Hot_Encoding_.ipynb` | Encoding the useful Category column for use in numeric analysis |
 | `Mutual_Information_score.ipynb` | Non-linear feature relevance via Mutual Information |
 | `Regularisation.ipynb` | Multivariate Lasso, Ridge, and Elastic Net regression, compared |
 | `Cross_Validation.ipynb` | K-Fold cross-validation for model stability |
