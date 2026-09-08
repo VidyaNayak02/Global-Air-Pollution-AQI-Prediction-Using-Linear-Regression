@@ -9,6 +9,7 @@ To develop and evaluate univariate and multivariate linear regression models to 
 ## Dataset
 
 Global air pollution data with per-city pollutant AQI sub-indices (CO, Ozone, NO2, PM2.5) and an overall AQI Value / AQI Category.
+https://www.kaggle.com/datasets/sazidthe1/global-air-pollution-data
 
 ## Project Structure
 
@@ -34,7 +35,6 @@ Global-Air-Pollution-AQI-Prediction/
 |---|---|
 | `Exploratory_Data_Analysis.ipynb` | Initial data exploration, distribution checks, skewness analysis |
 | `Variable_Selection_for_Univariate_Regression.ipynb` | Correlation-based feature selection |
-
 | `Outlier_Analysis.ipynb` | IQR, 3-Sigma, and Winsorization outlier treatments, compared by regression performance |
 
 
@@ -122,7 +122,7 @@ Global-Air-Pollution-AQI-Prediction/
 
 Vidya Nayak
 
-#Under the guidance of
+## Under the guidance of
 Dr Manoj T
 Assistant Professor
 School of Computer Engineering
