@@ -117,7 +117,6 @@ All thresholds were computed on the training set only, and the test set was left
 - **Ridge** kept all features but shrank them, better suited to correlated inputs.
 - **PM2.5** dominates the coefficients in all three models (~41–43), consistent with its outsized correlation with the target.
 
-**Cross-Validation **
 **Cross-Validation (Lasso, Ridge, Elastic Net)**
 
 5-fold cross-validation (shuffled, `random_state=42`) was applied to all three regularized models (α = 0.1) on the training set. Each model was wrapped in a `Pipeline` with a `RobustScaler`, so the scaler was re-fit on the training part of every fold and never saw the validation fold (no data leakage).
