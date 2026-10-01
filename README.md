@@ -110,8 +110,11 @@ Global-Air-Pollution-AQI-Prediction/
 - **Ridge** kept all features but shrank them, better suited to correlated inputs.
 - **PM2.5** dominates the coefficients in all three models (~41–43), consistent with its outsized correlation with the target.
 
-**Cross-Validation**
-- 5-fold CV on the regularized models confirmed the single-split results weren't a fluke: R² remained consistently around 0.974 across folds, with very low variance (std ≈ 0.0016) — indicating a stable, reliable model.
+**Cross-Validation (Ridge)**
+
+- 5-fold cross-validation (shuffled, `random_state=42`) was applied to the Ridge model (α=0.1) on the scaled training set.
+- R² stayed consistently around 0.974 across folds, with very low variance (std ≈ 0.0016), confirming that the single-split result was not a fluke and that the model is stable.
+- The CV score (~0.974) is close to the test-set R² (0.9758), which suggests the model is not overfitting.
 
 
 ## Techniques Used
