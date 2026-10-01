@@ -17,10 +17,10 @@ https://www.kaggle.com/datasets/sazidthe1/global-air-pollution-data
 Global-Air-Pollution-AQI-Prediction/
 ├── Univariate Linear Regression/
 │   ├── Exploratory_Data_Analysis.ipynb
-│   ├── Outlier_Analysis.ipynb
 │   ├── Variable_Selection_for_Univariate_Regression.ipynb
-│   ├── Univariate_Linear_Regression.ipynb
-│   └── Univariate_Regression_Robust_Scaling.ipynb
+│   ├──  Univariate_Linear_Regression.ipynb
+│   ├── Univariate_Regression_Robust_Scaling.ipynb
+│   └──Outlier Analysis.ipynb
 │
 └── Multivariate Linear Regression/
     ├── One_Hot_Encoding_.ipynb
@@ -35,6 +35,8 @@ Global-Air-Pollution-AQI-Prediction/
 |---|---|
 | `Exploratory_Data_Analysis.ipynb` | Initial data exploration, distribution checks, skewness analysis |
 | `Variable_Selection_for_Univariate_Regression.ipynb` | Correlation-based feature selection |
+| `Univariate_Linear_Regression.ipynb` | Baseline PM2.5 → AQI model, regression equation, MAE/MSE/RMSE/R², residual analysis |
+| `Univariate_Regression_Robust_Scaling.ipynb` | Effect of RobustScaler on the univariate model (R² unchanged, since single-feature linear regression is scale-invariant) |
 | `Outlier_Analysis.ipynb` | IQR, 3-Sigma, and Winsorization outlier treatments, compared by regression performance |
 
 
@@ -59,8 +61,21 @@ Global-Air-Pollution-AQI-Prediction/
 
 **Feature Selection**
 - **PM2.5 AQI Value** is by far the strongest single predictor of overall AQI, with a correlation of **0.9843** — a near-linear relationship.
-- AQI Category was found to be a direct re-label of AQI Value, adding no new information.
+- No category column was used in the multivariate regression models: the overall AQI Category is a re-label of the target, and each pollutant category is just a binned copy of its numeric AQI Value.
 
+**Baseline Model** (PM2.5 → AQI, no outlier treatment, no scaling)
+
+| Metric | Value |
+|---|---|
+| MAE | 5.62 |
+| MSE | 97.55 |
+| RMSE | 9.88 |
+| R² | 0.9694 |
+
+- The model explains about 97% of the variance in AQI using PM2.5 alone, with an average error of roughly 5.6 AQI points.
+- The residuals are not centred around zero and their distribution is right-skewed, so a single feature does not fully capture AQI.
+
+  
 **Scaling**
 - Robust Scaling was tested to handle outlier sensitivity; it did not meaningfully change R² for this single-feature model, though it remains best practice heading into the multivariate, regularized models.
 
