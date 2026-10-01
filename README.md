@@ -55,7 +55,7 @@ Global-Air-Pollution-AQI-Prediction/
 ### Univariate Linear Regression
 
 **Exploratory Analysis**
-- CO and NO2 AQI values are "Good" in ~99.9% of cities, so they carry little predictive signal on their own.
+- CO and NO2 AQI values are "Good" in most of cities, so they carry little predictive signal on their own.
 - Most pollutant columns are right-skewed (mean > median > mode), so median is a more robust summary statistic than mean.
 - Significant outliers are present across the dataset. Because high-pollution values are genuine observations rather than errors, they were kept rather than removed
 
