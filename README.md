@@ -45,7 +45,7 @@ Global-Air-Pollution-AQI-Prediction/
 
 | Notebook | Covers |
 |---|---|
-| `One_Hot_Encoding_.ipynb` | Encoding the useful Category column for use in numeric analysis |
+| `One_Hot_Encoding_.ipynb` | Encoding the  Category column for use in numeric analysis |
 | `Mutual_Information_score.ipynb` | Non-linear feature relevance via Mutual Information |
 | `Regularisation.ipynb` | Multivariate Lasso, Ridge, and Elastic Net regression, compared |
 | `Cross_Validation.ipynb` | K-Fold cross-validation for model stability |
@@ -57,7 +57,7 @@ Global-Air-Pollution-AQI-Prediction/
 **Exploratory Analysis**
 - CO and NO2 AQI values are "Good" in most of cities, so they carry little predictive signal on their own.
 - Most pollutant columns are right-skewed (mean > median > mode), so median is a more robust summary statistic than mean.
-- Significant outliers are present across the dataset. Because high-pollution values are genuine observations rather than errors, they were kept rather than removed
+- Significant outliers are present across the dataset. Because high-pollution values are genuine observations rather than errors, they were kept rather than removed.
 
 **Feature Selection**
 - **PM2.5 AQI Value** is by far the strongest single predictor of overall AQI, with a correlation of **0.9843** — a near-linear relationship.
