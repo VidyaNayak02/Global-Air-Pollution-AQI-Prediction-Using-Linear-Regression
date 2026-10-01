@@ -61,7 +61,7 @@ Global-Air-Pollution-AQI-Prediction/
 
 **Feature Selection**
 - **PM2.5 AQI Value** is by far the strongest single predictor of overall AQI, with a correlation of **0.9843** — a near-linear relationship.
-- No category column was used in the multivariate regression models: the overall AQI Category is a re-label of the target, and each pollutant category is just a binned copy of its numeric AQI Value.
+- AQI Category was excluded because it is a direct re-label of the target and adds no new information.
 
 **Baseline Model** (PM2.5 → AQI, no outlier treatment, no scaling)
 
@@ -95,7 +95,8 @@ Global-Air-Pollution-AQI-Prediction/
 
 **Feature Relevance**
 - Mutual Information analysis confirmed the correlation findings: CO and NO2 AQI Category showed ~zero mutual information with the target, since they have almost no variation across cities to carry a signal.
-- One-Hot Encoding (with `drop="first"`) was used to convert the AQI Category column into numeric form for MI analysis and modeling.
+- One-Hot Encoding (with `drop="first"`) was applied to the CO, Ozone and NO2 AQI Category columns so they could be scored with Mutual Information, which requires numeric input.
+- No category column was used in the regression models: the overall AQI Category is a re-label of the target, and each pollutant category is just a binned copy of its numeric AQI Value.
 
 **Regularized Regression** (Lasso, Ridge, Elastic Net — α=0.1)
 
