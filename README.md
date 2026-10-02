@@ -216,8 +216,7 @@ This project built a regression workflow for predicting AQI from pollutant sub-i
 <img width="1122" height="711" alt="coefficients" src="https://github.com/user-attachments/assets/2bb66646-14f2-4502-8e60-aa088c4b33e3" />
 
 ##  Future Work
-
-While this project demonstrates the effectiveness of linear models in reconstructing AQI from pollutant sub-indices, several promising directions remain open:
+The model focus in this project was limited to **linear regression**, providing a clear and interpretable baseline for AQI reconstruction. Several promising directions remain open for extension:
 
 - **Explore Non-Linear Models**  
   Extending the analysis to Random Forests, Gradient Boosting, and other non-linear approaches could capture complex interactions between pollutants and provide richer insights.
@@ -225,7 +224,6 @@ While this project demonstrates the effectiveness of linear models in reconstruc
 - **Forecasting Beyond Reconstruction**  
   Since AQI is derived from pollutant sub-indices, this study focused on reconstruction accuracy. Future work can move toward *true forecasting* of air quality trends using time-series models, external factors (weather, traffic, industrial activity), and deep learning architectures.
 
-- **Feature Expansion**  
 ## How to Run
 
 1. **Clone the repository**
