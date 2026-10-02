@@ -195,18 +195,31 @@ This project built a regression workflow for predicting AQI from pollutant sub-i
 Univariate Linear Regression (Baseline PM2.5 AQI vs AQI)
 
 Line plot
+
+
 <img width="837" height="566" alt="pm25_vs_aqi " src="https://github.com/user-attachments/assets/ec0bcac9-1026-4917-9f9c-61a0f59172a2" />
 
+
+
 Residual Plot
+
+
 <img width="870" height="566" alt="residuals" src="https://github.com/user-attachments/assets/04b15e39-c73d-4699-8da7-3688494afa37" />
+
+
 
 Multivariate Linear Regression
 
+
 CV of Regularisation box plot
+
+
 <img width="857" height="576" alt="cv_boxplot" src="https://github.com/user-attachments/assets/ab93b935-6965-45e7-8dc8-ebc23f6d7bd4" />
 
 
 OLS vs tuned regularised model
+
+
 <img width="1122" height="711" alt="coefficients" src="https://github.com/user-attachments/assets/2bb66646-14f2-4502-8e60-aa088c4b33e3" />
 
 
