@@ -27,6 +27,7 @@ Global-Air-Pollution-AQI-Prediction/
     ├── Mutual_Information_score.ipynb
     ├── Regularisation.ipynb
     └── Cross_Validation.ipynb
+    └── Hyperparameter_tuning.ipynb
 ```
 
 **Univariate Linear Regression** — builds the single-feature story (PM2.5 → AQI): explore the data, treat outliers, select the best feature, fit the model, test scaling.
@@ -49,6 +50,7 @@ Global-Air-Pollution-AQI-Prediction/
 | `Mutual_Information_score.ipynb` | Non-linear feature relevance via Mutual Information |
 | `Regularisation.ipynb` | Multivariate Lasso, Ridge, and Elastic Net regression, compared |
 | `Cross_Validation.ipynb` | K-Fold cross-validation for model stability |
+| `Hyperparameter_Tuning.ipynb` | OLS baseline and GridSearchCV tuning of α (and l1_ratio) for Lasso, Ridge and Elastic Net |
 
 ## Key Findings
 
@@ -132,18 +134,43 @@ All thresholds were computed on the training set only, and the test set was left
 - **Model comparison.** Lasso and Ridge are effectively identical. Elastic Net is about 0.001 lower in R², and it was lower in every fold, but the gap is too small to matter in practice.
 - **Scope.** CV confirms the models are stable, not that they are optimal, since α was fixed and not tuned.
 
+**Hyperparameter Tuning (OLS baseline, GridSearchCV)**
 
+A plain OLS model was added as a baseline. α was then tuned for Lasso, Ridge and Elastic Net (and `l1_ratio` for Elastic Net) using `GridSearchCV` with 5-fold CV (shuffled, `random_state=42`) on the training set only. α was searched on a log scale from 0.0001 to 100 (25 values), and `l1_ratio` over 0.1–1.0. Each model was wrapped in a `Pipeline` with a `RobustScaler`, so there is no data leakage.
+
+| Model | Best parameters | CV R² |
+|---|---|---|
+| Lasso | α = 0.0001 | 0.97417 |
+| Ridge | α ≈ 5.62 | 0.97417 |
+| Elastic Net | α ≈ 0.0003, l1_ratio = 0.1 | 0.97417 |
+
+| Metric | OLS | Lasso (tuned) | Ridge (tuned) | Elastic Net (tuned) |
+|---|---|---|---|---|
+| MAE | 4.8038 | 4.8037 | 4.8026 | 4.8027 |
+| MSE | 76.9921 | 76.9922 | 76.9911 | 76.9912 |
+| RMSE | 8.7745 | 8.7745 | 8.7745 | 8.7745 |
+| R² | 0.9758 | 0.9758 | 0.9758 | 0.9758 |
+
+- **Tuning did not beat plain OLS.** All three tuned models match the OLS baseline to about the 4th decimal, so regularization adds no measurable benefit here.
+- **The best α is close to zero for Lasso and Elastic Net**, meaning the search prefers almost no penalty. The Ridge CV curve is flat across the range, so its larger best α makes no practical difference.
+- **Why:** with only 4 features, ~19k training rows and no overfitting (see Cross-Validation), there is nothing for the penalty to fix.
+- **Coefficients converge to OLS.** With tuned α, Lasso no longer zeroes out CO. That only happened at the stronger α = 0.1.
+- **Tuning repaired the weakest model.** Elastic Net at α = 0.1 (R² 0.9747) rose to 0.9758 after tuning.
+- **Ceiling:** within the linear family, R² ≈ 0.976 appears to be the limit, which points to the `max()` structure of AQI rather than the choice of α.
+
+  
 ## Conclusion
 
-This project built a regression workflow for predicting AQI from pollutant sub-indices, moving from a single feature to multiple features, regularization and validation.
+This project built a regression workflow for predicting AQI from pollutant sub-indices, moving from a single feature to multiple features, regularization, validation and hyperparameter tuning.
 
 - **PM2.5 is the dominant driver of AQI.** A univariate PM2.5 model reached R² = 0.969 (MAE 5.62), and PM2.5 dominates the coefficients in every multivariate model. CO and NO2 carry almost no signal because they are "Good" in ~99.9% of cities.
 - **Outlier treatment did not help.** IQR, 3-Sigma and Winsorization all failed to beat the untreated baseline, because the extreme values are genuine high-pollution observations rather than errors. Robust Scaling was used for the regularized models to limit outlier influence without discarding data.
-- **Multivariate models improved on the baseline.** Adding all four pollutant AQI values raised R² to about 0.976 and lowered MAE to about 4.8. Lasso and Ridge performed almost identically, and Elastic Net was slightly behind (R² 0.9747).
+- **Multivariate models improved on the baseline.** Adding all four pollutant AQI values raised R² to about 0.976 and lowered MAE to about 4.8. At α = 0.1, Lasso and Ridge performed almost identically, and Elastic Net was slightly behind (R² 0.9747).
 - **The models are stable and not overfitting.** 5-fold cross-validation (scaling inside a Pipeline to avoid leakage) gave a mean R² of 0.973–0.974 with a standard deviation of 0.0016, within about 0.002 of the test R².
+- **Tuning α did not beat plain OLS.** Using GridSearchCV (5-fold CV, training set only), tuned Lasso, Ridge and Elastic Net all reached the same test R² as an OLS baseline (≈ 0.9758). The best α was close to zero for Lasso and Elastic Net, and the Ridge CV curve was flat. With only 4 features and no overfitting, regularization has nothing to fix here. Tuning did repair the weaker α = 0.1 Elastic Net (R² 0.9747 → 0.9758).
 - **Remaining error is structural.** Overall AQI is the maximum of the pollutant sub-indices, so a linear model can only approximate it. This is the likely reason for the leftover error and the skewed residuals.
 
-**Future work:** tune α with `RidgeCV` / `LassoCV` / `ElasticNetCV`, add an OLS baseline to measure the benefit of regularization, and test non-linear models such as Random Forest or Gradient Boosting, which should suit the `max()` structure better.
+**Future work:** test non-linear models such as Random Forest or Gradient Boosting, which should suit the `max()` structure better, and verify the `max()` relationship directly by comparing `max(sub-indices)` with the actual AQI.
 
 
 ## Techniques Used
@@ -156,6 +183,8 @@ This project built a regression workflow for predicting AQI from pollutant sub-i
 - Regularization: Lasso (L1), Ridge (L2), Elastic Net (L1+L2)
 - Robust Scaling
 - K-Fold Cross-Validation
+- Hyperparameter tuning: GridSearchCV (α and l1_ratio)
+- OLS baseline for comparison
 
 
 ## Tech Stack
@@ -163,9 +192,6 @@ This project built a regression workflow for predicting AQI from pollutant sub-i
 `Python` · `pandas` · `NumPy` · `scikit-learn` · `matplotlib` / `seaborn`
 
 ## Limitations
-
-- **No hyperparameter tuning.** Lasso, Ridge and Elastic Net were all run with a fixed α = 0.1 (and l1_ratio = 0.5 for Elastic Net). Grid Search CV (`GridSearchCV`, or `RidgeCV` / `LassoCV` / `ElasticNetCV`) was not used to find the best values, so the comparison between the three models may change with tuned parameters.
-- **No OLS baseline** in the regularization comparison, so the benefit of regularization over plain linear regression is not measured.
 - **Only linear models** were evaluated. Non-linear models (Random Forest, Gradient Boosting) were not compared.
 - **Predicting AQI from its own components.** The overall AQI is derived from the pollutant sub-indices, so the task is closer to reconstructing a formula than forecasting air quality.
 
