@@ -27,7 +27,7 @@ Global-Air-Pollution-AQI-Prediction/
     ├── Mutual_Information_score.ipynb
     ├── Regularisation.ipynb
     └── Cross_Validation.ipynb
-    └── Hyperparameter_tuning.ipynb
+    └── Hyperparameter_Tuning.ipynb
 ```
 
 **Univariate Linear Regression** — builds the single-feature story (PM2.5 → AQI): explore the data, treat outliers, select the best feature, fit the model, test scaling.
