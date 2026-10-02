@@ -132,7 +132,7 @@ All thresholds were computed on the training set only, and the test set was left
 - **Stable across folds.** R² stayed between 0.970 and 0.976 in every fold for all three models, with a very low standard deviation (0.0016), so the single-split results were not a fluke.
 - **No overfitting.** Each model's CV mean is within about 0.002 of its test R², so the models generalise to unseen data.
 - **Model comparison.** Lasso and Ridge are effectively identical. Elastic Net is about 0.001 lower in R², and it was lower in every fold, but the gap is too small to matter in practice.
-- **Scope.** CV confirms the models are stable, not that they are optimal, since α was fixed and not tuned.
+
 
 **Hyperparameter Tuning (OLS baseline, GridSearchCV)**
 
@@ -151,7 +151,7 @@ A plain OLS model was added as a baseline. α was then tuned for Lasso, Ridge an
 | RMSE | 8.7745 | 8.7745 | 8.7745 | 8.7745 |
 | R² | 0.9758 | 0.9758 | 0.9758 | 0.9758 |
 
-- **Tuning did not beat plain OLS.** All three tuned models match the OLS baseline to about the 4th decimal, so regularization adds no measurable benefit here.
+- **Tuning did not beat plain OLS.** All three tuned models match the OLS baseline to within about 0.001 on every metric (identical R² at 4 decimals), so regularization adds no measurable benefit here.
 - **The best α is close to zero for Lasso and Elastic Net**, meaning the search prefers almost no penalty. The Ridge CV curve is flat across the range, so its larger best α makes no practical difference.
 - **Why:** with only 4 features, ~19k training rows and no overfitting (see Cross-Validation), there is nothing for the penalty to fix.
 - **Coefficients converge to OLS.** With tuned α, Lasso no longer zeroes out CO. That only happened at the stronger α = 0.1.
