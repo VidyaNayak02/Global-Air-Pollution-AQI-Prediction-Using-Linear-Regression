@@ -195,6 +195,32 @@ This project built a regression workflow for predicting AQI from pollutant sub-i
 - **Only linear models** were evaluated. Non-linear models (Random Forest, Gradient Boosting) were not compared.
 - **Predicting AQI from its own components.** The overall AQI is derived from the pollutant sub-indices, so the task is closer to reconstructing a formula than forecasting air quality.
 
+## How to Run
+
+1. **Clone the repository**
+```bash
+   git clone https://github.com/VidyaNayak02/Global-Air-Pollution-AQI-Prediction.git
+   cd Global-Air-Pollution-AQI-Prediction
+```
+
+2. **Install the requirements** (Python 3.9+ recommended)
+```bash
+   pip install -r requirements.txt
+```
+
+3. **Download the dataset** from [Kaggle](https://www.kaggle.com/datasets/sazidthe1/global-air-pollution-data) and save it as `global air pollution dataset.csv`. The dataset is not included in this repo. Place a copy in each notebook folder (`Univariate Linear Regression/` and `Multivariate Linear Regression/`), because the notebooks load it from their own folder.
+
+4. **Start Jupyter and open a notebook**
+```bash
+   jupyter notebook
+```
+
+5. **Run the notebooks in this order** (Kernel → Restart & Run All):
+   - Univariate: `Exploratory_Data_Analysis` → `Variable_Selection_for_Univariate_Regression` → `Univariate_Linear_Regression` → `Univariate_Regression_Robust_Scaling` → `Outlier_Analysis`
+   - Multivariate: `One_Hot_Encoding_` → `Mutual_Information_score` → `Regularisation` → `Cross_Validation` → `Hyperparameter_Tuning`
+
+All notebooks use `random_state=42`, so the results should match the tables in this README.
+
 
 ## Author
 
