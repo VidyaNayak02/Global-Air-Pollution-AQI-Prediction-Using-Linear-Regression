@@ -103,8 +103,8 @@ All thresholds were computed on the training set only, and the test set was left
 
 **Feature Relevance**
 - Mutual Information analysis confirmed the correlation findings: CO and NO2 AQI Category showed ~zero mutual information with the target, since they have almost no variation across cities to carry a signal.
-- One-Hot Encoding (with `drop="first"`) was applied to the CO, Ozone and NO2 AQI Category columns so they could be scored with Mutual Information, which requires numeric input.
-- No category column was used in the regression models: the overall AQI Category is a re-label of the target, and each pollutant category is just a binned copy of its numeric AQI Value.
+- Mutual Information (MI) analysis showed that PM2.5 AQI Value was the most informative feature for predicting AQI Value, with a score of 3.8173, followed by Ozone AQI Value at 0.7881. CO and NO2 AQI values had lower scores, while some PM2.5 category features also showed non-zero scores. Since AQI categories are derived from numerical measurements, they may introduce redundancy by representing existing measurements as labels; therefore, numerical pollutant AQI values can be prioritized for feature selection.
+ 
 
 **Regularized Regression** (Lasso, Ridge, Elastic Net — α=0.1)
 
