@@ -1,4 +1,4 @@
-# Global Air Pollution — AQI Prediction
+# Global-Air-Pollution-AQI-Prediction-Using-Linear-Regression-and-Regularization
 
 A machine learning project to predict Air Quality Index (AQI) from pollutant sub-indices (CO, Ozone, NO2, PM2.5), covering the full regression workflow — from exploratory analysis and preprocessing through model comparison, regularization, and validation.
 
@@ -13,8 +13,7 @@ https://www.kaggle.com/datasets/sazidthe1/global-air-pollution-data
 
 ## Project Structure
 
-```
-Global-Air-Pollution-AQI-Prediction/
+```Global-Air-Pollution-AQI-Prediction-Using-Linear-Regression-and-Regularization/
 ├── Univariate Linear Regression/
 │   ├── Exploratory_Data_Analysis.ipynb
 │   ├── Variable_Selection_for_Univariate_Regression.ipynb
