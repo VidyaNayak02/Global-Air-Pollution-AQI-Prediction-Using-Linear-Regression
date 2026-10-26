@@ -227,8 +227,8 @@ The model focus in this project was limited to **linear regression**, providing 
 
 1. **Clone the repository**
 ```bash
-   git clone https://github.com/VidyaNayak02/Global-Air-Pollution-AQI-Prediction.git
-   cd Global-Air-Pollution-AQI-Prediction
+   git clone Global-Air-Pollution-AQI-Prediction-Using-Linear-Regression-and-Regularization.git
+   cd Global-Air-Pollution-AQI-Prediction-Using-Linear-Regression-and-Regularization
 ```
 
 2. **Install the requirements** (Python 3.9+ recommended)
