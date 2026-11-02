@@ -1,4 +1,4 @@
-# Global-Air-Pollution-AQI-Prediction-Using-Linear-Regression-and-Regularization
+# Global-Air-Pollution-AQI-Prediction-Using-Linear-Regression
 
 A machine learning project to predict Air Quality Index (AQI) from pollutant sub-indices (CO, Ozone, NO2, PM2.5), covering the full regression workflow — from exploratory analysis and preprocessing through model comparison, regularization, and validation.
 
